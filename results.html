@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IEP Generator | LearnAbility</title>
+<style>
+/* Blue header with navbar - same as home/about/contact pages */
+header.contact-header {
+    background: var(--primary, #0288d1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 40px;
+    animation: fadeIn 1.2s ease;
+}
+.contact-header .header-left h1 {
+    font-size: 2rem;
+    margin: 0 0 5px 0;
+}
+.contact-header .header-left p {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+.contact-header nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.contact-header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    transition: background 0.3s, transform 0.2s;
+}
+.contact-header nav a:hover {
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    transform: scale(1.05);
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@media (max-width: 650px) {
+    header.contact-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .contact-header nav {
+        flex-wrap: wrap;
+    }
+}
+
+/* Existing IEP/Results page styles */
+body{font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#f0f4c3,#e0f7fa);margin:0;padding:0;}
+.container{max-width:900px;margin:40px auto;padding:20px;}
+.card{background:#ffffffcc;border-radius:15px;padding:20px;margin-bottom:30px;box-shadow:0 6px 20px rgba(0,0,0,0.1);transition:0.3s;}
+.card:hover{transform:translateY(-5px);}
+form .form-group{margin-bottom:15px;}
+form label{display:block;font-weight:bold;margin-bottom:5px;}
+form input, form select, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #004d40;}
+button{background:#004d40;color:white;padding:12px 20px;border:none;border-radius:8px;cursor:pointer;transition:0.3s;}
+button:hover{background:#00796b;transform:scale(1.05);}
+#progressTable{width:100%;border-collapse:collapse;margin-top:20px;}
+#progressTable th,#progressTable td{border:1px solid #004d40;padding:10px;text-align:center;}
+#progressTable th{background:#004d40;color:white;}
+.intervention{background:#e0f7fa;padding:10px;margin-top:10px;border-radius:8px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER: Blue navbar same as other pages -->
+<header class="contact-header">
+  <div class="header-left">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpeg" height = "75px" width="75px" alt="Vidyarthi">
+    </a>
+    <h1>IEP Generator | LearnAbility</h1> <!-- Keep page-specific title -->
+    <p>Generate and track customized IEPs</p>
+  </div>
+  <nav>
+    <a href="dashboard.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="results.html">Results</a>
+    <a href="PTM.html">PTM</a>
+    <a href = "ref&research.html">Ref&Research</a>
+    <a href="#" id="logoutBtn" class="btn outline">Logout</a>
+  </nav>
+</header>
+
+
+<div class="container">
+
+  <!-- Student Details Form -->
+  <div class="card">
+    <h2>Generate Customized IEP</h2>
+    <form id="iepForm">
+      <div class="form-group">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter student's name" required>
+      </div>
+      <div class="form-group">
+        <label for="learningDisability">Learning Disability Type</label>
+        <select id="learningDisability" required>
+          <option value="">Select</option>
+          <option value="dyslexia">Dyslexia</option>
+          <option value="dysgraphia">Dysgraphia</option>
+          <option value="dyscalculia">Dyscalculia</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="currentLevel">Current Skill Level / Observation</label>
+        <textarea id="currentLevel" rows="3" placeholder="Enter observations or skill level..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="goal">Learning Goal / Target</label>
+        <textarea id="goal" rows="3" placeholder="Enter learning goal..." required></textarea>
+      </div>
+      <button type="submit">Generate IEP</button>
+    </form>
+  </div>
+
+  <!-- IEP Output -->
+  <div class="card" id="iepOutput" style="display:none;">
+    <h2>Customized IEP</h2>
+    <p><strong>Student:</strong> <span id="outName"></span></p>
+    <p><strong>Learning Disability:</strong> <span id="outLD"></span></p>
+    <p><strong>Current Level:</strong> <span id="outLevel"></span></p>
+    <p><strong>Learning Goal:</strong> <span id="outGoal"></span></p>
+    <div class="intervention" id="outIntervention"></div>
+    <button onclick="resetForm()">Create Another IEP</button>
+  </div>
+
+  <!-- Progress Tracking -->
+  <div class="card">
+    <h2>Track Student Progress</h2>
+    <form id="progressForm">
+      <div class="form-group">
+        <label for="studentSelect">Student Name</label>
+        <input type="text" id="studentSelect" placeholder="Enter student's name" required>
+      </div>
+      <div class="form-group">
+        <label for="progressLevel">Progress Update</label>
+        <textarea id="progressLevel" rows="2" placeholder="Enter progress details..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="progressScore">Score (0–100)</label>
+        <input type="number" id="progressScore" min="0" max="100" required>
+      </div>
+      <button type="submit">Add Progress</button>
+    </form>
+
+    <table id="progressTable">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Progress Update</th>
+          <th>Score</th>
+          <th>Grade</th>
+          <th>Suggested Intervention</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+// IEP Generation
+const iepForm = document.getElementById('iepForm');
+const iepOutput = document.getElementById('iepOutput');
+const outName = document.getElementById('outName');
+const outLD = document.getElementById('outLD');
+const outLevel = document.getElementById('outLevel');
+const outGoal = document.getElementById('outGoal');
+const outIntervention = document.getElementById('outIntervention');
+
+iepForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('studentName').value;
+  const ld = document.getElementById('learningDisability').value;
+  const level = document.getElementById('currentLevel').value;
+  const goal = document.getElementById('goal').value;
+
+  let intervention = '';
+  switch(ld){
+    case 'dyslexia':
+      intervention = 'Use multisensory reading techniques, audio books, and phonics-based exercises.';
+      break;
+    case 'dysgraphia':
+      intervention = 'Provide keyboarding support, allow oral responses, and offer fine motor skill exercises.';
+      break;
+    case 'dyscalculia':
+      intervention = 'Use visual aids, manipulatives, and step-by-step problem-solving strategies.';
+      break;
+    default:
+      intervention = 'Provide personalized support based on observation and needs.';
+  }
+
+  outName.textContent = name;
+  outLD.textContent = ld;
+  outLevel.textContent = level;
+  outGoal.textContent = goal;
+  outIntervention.textContent = "Suggested Intervention: " + intervention;
+
+  iepOutput.style.display = 'block';
+});
+
+function resetForm(){
+  iepOutput.style.display = 'none';
+  iepForm.reset();
+}
+
+// Grade-based Intervention
+function getGrade(score){
+  if(score >= 90) return 'A';
+  else if(score >= 75) return 'B';
+  else if(score >= 60) return 'C';
+  else if(score >= 40) return 'D';
+  else return 'F';
+}
+
+function getSuggestion(score){
+  if(score >= 90) return "Continue current strategies; introduce advanced challenges.";
+  else if(score >= 75) return "Maintain support; gradually increase difficulty.";
+  else if(score >= 60) return "Provide additional support and practice.";
+  else if(score >= 40) return "Intensify interventions; provide guided assistance.";
+  else return "Immediate intervention required; one-on-one support.";
+}
+
+// Progress Tracking
+const progressForm = document.getElementById('progressForm');
+const progressTableBody = document.querySelector('#progressTable tbody');
+
+progressForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const student = document.getElementById('studentSelect').value;
+  const update = document.getElementById('progressLevel').value;
+  const score = parseInt(document.getElementById('progressScore').value);
+
+  const grade = getGrade(score);
+  const suggestion = getSuggestion(score);
+
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${student}</td><td>${update}</td><td>${score}</td><td>${grade}</td><td>${suggestion}</td>`;
+  progressTableBody.appendChild(tr);
+
+  progressForm.reset();
+});
+</script>
+
+</body>
+</html>

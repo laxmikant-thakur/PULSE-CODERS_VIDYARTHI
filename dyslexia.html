@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyslexia Practice - Vidyarthi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0288d1;
+            --accent-orange: #fb8c00;
+            --accent-green: #43a047;
+            --accent-red: #d32f2f;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --background-light: #f5f5f5;
+            --card-background: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .site-header h1 { font-size: 2.5rem; font-weight: 700; }
+
+        main { padding: 2rem 1rem; max-width: 960px; margin: 0 auto; }
+        
+        .page-intro { text-align: center; margin-bottom: 2rem; }
+        .page-intro h2 { font-size: 2rem; color: var(--primary-blue); margin-bottom: 0.5rem; }
+        .page-intro p { font-size: 1.1rem; color: var(--text-light); max-width: 700px; margin: 0 auto; }
+
+        .activity-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            margin-bottom: 2rem;
+        }
+        
+        .activity-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .activity-card .instructions { color: var(--text-light); margin-bottom: 1.5rem; }
+
+        .action-btn {
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            background-color: var(--accent-orange);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .action-btn:hover { background-color: #f57c00; }
+        .feedback { font-weight: 500; height: 1.5rem; text-align: center; margin-top: 1rem;}
+        .feedback.correct { color: var(--accent-green); }
+        .feedback.incorrect { color: var(--accent-red); }
+        .center-controls { display: flex; justify-content: center; gap: 1rem; }
+
+        /* Activity 1: Rhyming Game */
+        #rhyming-container { display: flex; justify-content: center; align-items: center; gap: 2rem; margin: 2rem 0; }
+        .word-box {
+            width: 200px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .audio-icon { cursor: pointer; color: var(--primary-blue); }
+        .audio-icon:hover { color: #01579b; }
+
+        /* Activity 2: Letter Hunt */
+        #letter-hunt-prompt { font-size: 1.2rem; text-align: center; margin-bottom: 1.5rem; font-weight: 500; }
+        #letter-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .grid-letter {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            font-size: 2rem;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .grid-letter.selected { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+        .grid-letter.correct { background-color: var(--accent-green); color: white; border-color: var(--accent-green); }
+        .grid-letter.incorrect { background-color: var(--accent-red); color: white; border-color: var(--accent-red); }
+
+        /* Activity 3: Sight Word Match */
+        #memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            perspective: 1000px; /* For 3D flip effect */
+        }
+        .memory-card {
+            background-color: transparent;
+            height: 100px;
+            cursor: pointer;
+        }
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .memory-card.is-flipped .memory-card-inner { transform: rotateY(180deg); }
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+        .memory-card-front {
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 3rem;
+        }
+        .memory-card-back {
+            background-color: var(--accent-green);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 500;
+            transform: rotateY(180deg);
+        }
+        .memory-card.is-matched { cursor: default; opacity: 0.7; }
+
+        @media (max-width: 768px) {
+            .word-box { width: 150px; font-size: 1.8rem; }
+            .grid-letter { width: 40px; height: 40px; font-size: 1.5rem; }
+            #memory-grid { grid-template-columns: repeat(3, 1fr); }
+            .memory-card-back { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Vidyarthi</h1>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h2>Interactive Dyslexia Practice</h2>
+            <p>These activities focus on sounds, letters, and words. Have fun practicing your reading skills in an interactive and supportive way!</p>
+        </section>
+
+        <article class="activity-card">
+            <h3>Does it Rhyme?</h3>
+            <p class="instructions">Click the speaker icons to hear the words. Do the two words rhyme? Click "Yes" or "No".</p>
+            <div id="rhyming-container">
+                <div class="word-box" id="word1-box"></div>
+                <div class="word-box" id="word2-box"></div>
+            </div>
+            <div class="center-controls">
+                <button id="rhyme-yes-btn" class="action-btn">Yes</button>
+                <button id="rhyme-no-btn" class="action-btn">No</button>
+            </div>
+            <p id="rhyming-feedback" class="feedback">&nbsp;</p>
+        </article>
+        
+        <article class="activity-card">
+            <h3>Letter Hunt</h3>
+            <p id="letter-hunt-prompt" class="instructions"></p>
+            <div id="letter-grid"></div>
+            <div class="center-controls" style="margin-top: 1.5rem;">
+                <button id="check-hunt-btn" class="action-btn">Check Answers</button>
+                <button id="new-hunt-btn" class="action-btn">New Puzzle</button>
+            </div>
+        </article>
+
+        <article class="activity-card">
+            <h3>Sight Word Memory Match</h3>
+            <p class="instructions">Click the cards to flip them over. Find all the matching pairs of words!</p>
+            <div id="memory-grid"></div>
+            <div class="center-controls" style="margin-top: 1.5rem;">
+                 <button id="reset-memory-btn" class="action-btn">Reset Game</button>
+            </div>
+        </article>
+
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Shared Functions ---
+        function speak(text) { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); window.speechSynthesis.speak(utterance); } else { alert("Sorry, your browser does not support text-to-speech."); } }
+
+        // --- Activity 1: Rhyming Game ---
+        const word1Box = document.getElementById('word1-box');
+        const word2Box = document.getElementById('word2-box');
+        const rhymeYesBtn = document.getElementById('rhyme-yes-btn');
+        const rhymeNoBtn = document.getElementById('rhyme-no-btn');
+        const rhymingFeedback = document.getElementById('rhyming-feedback');
+        const rhymePairs = [ ['CAT', 'HAT', true], ['DOG', 'LOG', true], ['SUN', 'RUN', true], ['PIG', 'BED', false], ['CAR', 'JAR', true], ['FOX', 'BOX', true], ['CUP', 'MAP', false], ['TREE', 'BEE', true] ];
+        let currentRhymePair = [];
+
+        function generateRhymeProblem() {
+            rhymingFeedback.textContent = '\u00A0';
+            currentRhymePair = rhymePairs[Math.floor(Math.random() * rhymePairs.length)];
+            word1Box.innerHTML = `${currentRhymePair[0]} <span class="audio-icon" data-word="${currentRhymePair[0]}">🔊</span>`;
+            word2Box.innerHTML = `${currentRhymePair[1]} <span class="audio-icon" data-word="${currentRhymePair[1]}">🔊</span>`;
+        }
+
+        document.getElementById('rhyming-container').addEventListener('click', e => {
+            if (e.target.classList.contains('audio-icon')) {
+                speak(e.target.dataset.word);
+            }
+        });
+
+        rhymeYesBtn.onclick = () => checkRhyme(true);
+        rhymeNoBtn.onclick = () => checkRhyme(false);
+
+        function checkRhyme(userAnswer) {
+            if (userAnswer === currentRhymePair[2]) {
+                rhymingFeedback.textContent = "Correct!";
+                rhymingFeedback.className = 'feedback correct';
+            } else {
+                rhymingFeedback.textContent = "Not quite. Try the next one!";
+                rhymingFeedback.className = 'feedback incorrect';
+            }
+            setTimeout(generateRhymeProblem, 2000);
+        }
+        generateRhymeProblem();
+        
+        // --- Activity 2: Letter Hunt ---
+        const letterGrid = document.getElementById('letter-grid');
+        const huntPrompt = document.getElementById('letter-hunt-prompt');
+        const checkHuntBtn = document.getElementById('check-hunt-btn');
+        const newHuntBtn = document.getElementById('new-hunt-btn');
+        let targetHuntLetter = '';
+
+        function generateHuntProblem() {
+            letterGrid.innerHTML = '';
+            const letters = ['b', 'd', 'p', 'q'];
+            targetHuntLetter = Math.random() < 0.5 ? 'b' : 'd';
+            huntPrompt.innerHTML = `Click on all the letters that look like a <strong>'${targetHuntLetter}'</strong>.`;
+            
+            for (let i = 0; i < 36; i++) {
+                const letterEl = document.createElement('div');
+                letterEl.className = 'grid-letter';
+                const char = letters[Math.floor(Math.random() * letters.length)];
+                letterEl.textContent = char;
+                letterEl.dataset.char = char;
+                letterEl.onclick = () => letterEl.classList.toggle('selected');
+                letterGrid.appendChild(letterEl);
+            }
+        }
+
+        checkHuntBtn.onclick = () => {
+            const cells = letterGrid.querySelectorAll('.grid-letter');
+            cells.forEach(cell => {
+                const isTarget = cell.dataset.char === targetHuntLetter;
+                const isSelected = cell.classList.contains('selected');
+                if (isSelected && isTarget) {
+                    cell.className = 'grid-letter correct';
+                } else if (isSelected && !isTarget) {
+                    cell.className = 'grid-letter incorrect';
+                } else if (!isSelected && isTarget) {
+                     cell.className = 'grid-letter incorrect';
+                }
+            });
+        };
+        newHuntBtn.onclick = generateHuntProblem;
+        generateHuntProblem();
+
+        // --- Activity 3: Sight Word Match ---
+        const memoryGrid = document.getElementById('memory-grid');
+        const resetMemoryBtn = document.getElementById('reset-memory-btn');
+        const sightWords = ["the", "and", "is", "a", "was", "for", "you", "are"];
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+
+        function generateMemoryGame() {
+            memoryGrid.innerHTML = '';
+            let gameWords = sightWords.slice(0, 6); // Use 6 words for a 12-card grid
+            let cardValues = [...gameWords, ...gameWords].sort(() => Math.random() - 0.5);
+
+            cardValues.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.word = word;
+                card.innerHTML = `
+                    <div class="memory-card-inner">
+                        <div class="memory-card-front">?</div>
+                        <div class="memory-card-back">${word}</div>
+                    </div>
+                `;
+                memoryGrid.appendChild(card);
+            });
+        }
+
+        function flipCard(e) {
+            const clickedCard = e.target.closest('.memory-card');
+            if (!clickedCard || lockBoard || clickedCard === firstCard || clickedCard.classList.contains('is-matched')) return;
+
+            clickedCard.classList.add('is-flipped');
+            if (!hasFlippedCard) {
+                hasFlippedCard = true;
+                firstCard = clickedCard;
+            } else {
+                secondCard = clickedCard;
+                checkForMatch();
+            }
+        }
+
+        function checkForMatch() {
+            lockBoard = true;
+            if (firstCard.dataset.word === secondCard.dataset.word) {
+                disableCards();
+            } else {
+                unflipCards();
+            }
+        }
+
+        function disableCards() {
+            firstCard.classList.add('is-matched');
+            secondCard.classList.add('is-matched');
+            resetBoard();
+        }
+
+        function unflipCards() {
+            setTimeout(() => {
+                firstCard.classList.remove('is-flipped');
+                secondCard.classList.remove('is-flipped');
+                resetBoard();
+            }, 1200);
+        }
+        
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+
+        memoryGrid.addEventListener('click', flipCard);
+        resetMemoryBtn.onclick = generateMemoryGame;
+        generateMemoryGame();
+    });
+    </script>
+</body>
+</html>

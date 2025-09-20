@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vidyarthi — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Blue navbar styling */
+    .blue-nav {
+      background: #1e40af; /* same blue as dashboard */
+      padding: 8px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .blue-nav a {
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+    .blue-nav a:hover {
+      color: #dbeafe;
+    }
+    .blue-nav .brand img {
+      height: 55px;
+      width: 55px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <!-- BLUE NAVBAR WITH LOGO -->
+  <nav class="blue-nav">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpeg" alt="Vidyarthi">
+    </a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="signup.html">Create Account</a>
+      <a href="login.html">Login</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="container hero fade-in">
+    <div class="hero-left">
+      <h1 id="welcomeText">Welcome to Vidyarthi</h1>
+      <p class="subtitle">Simple, accessible learning platform demo for students. Sign up and try the student dashboard.</p>
+      <a href="login.html" class="btn large bounce">Login</a>
+    </div>
+    <div class="hero-right">
+      <div class="circle-anim"></div>
+      <div class="circle-anim delay"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <small>© 2025 Vidyarthi • Team PULSE-CODERS</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

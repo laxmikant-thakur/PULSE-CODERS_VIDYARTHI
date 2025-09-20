@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dysgraphia Practice - Vidyarthi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0288d1;
+            --accent-orange: #fb8c00;
+            --accent-green: #43a047;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --background-light: #f5f5f5;
+            --card-background: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .site-header h1 { font-size: 2.5rem; font-weight: 700; }
+
+        main { padding: 2rem 1rem; max-width: 960px; margin: 0 auto; }
+        
+        .page-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-intro h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-intro p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .activity-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            margin-bottom: 2rem;
+        }
+        
+        .activity-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        
+        .activity-card .instructions { color: var(--text-light); margin-bottom: 1.5rem; }
+
+        /* Activity 1: Letter Tracing */
+        #tracing-canvas {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        .controls {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .letter-btn, .action-btn {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            border: 1px solid var(--primary-blue);
+            background-color: transparent;
+            color: var(--primary-blue);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .letter-btn.active, .letter-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        .action-btn { background-color: var(--accent-orange); color: white; border-color: var(--accent-orange); }
+        .action-btn:hover { background-color: #f57c00; }
+
+        /* Activity 2: Keyboard Practice */
+        #keyboard-practice-area { text-align: center; }
+        #letter-to-type {
+            font-size: 5rem;
+            font-weight: 700;
+            padding: 2rem;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            display: inline-block;
+            min-width: 120px;
+            margin-bottom: 1.5rem;
+            transition: background-color 0.3s;
+        }
+        #feedback { font-weight: 500; height: 1.5rem; }
+        #feedback.correct { color: var(--accent-green); }
+        #feedback.incorrect { color: #d32f2f; }
+        .virtual-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .key {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            background: #fafafa;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+        .key.highlight {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Activity 3: Sentence Scramble */
+        #sentence-scramble-area {
+            --drop-zone-bg: #e3f2fd;
+            min-height: 150px;
+        }
+        #drop-zone, #word-bank {
+            border: 2px dashed var(--primary-blue);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 60px;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        #drop-zone { background-color: var(--drop-zone-bg); }
+        #word-bank {
+            justify-content: center;
+            border-style: solid;
+            border-color: #ccc;
+        }
+        .word {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: grab;
+            user-select: none;
+        }
+        .word:active { cursor: grabbing; }
+        .word.dragging { opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            .site-header h1 { font-size: 2rem; }
+            .page-intro h2 { font-size: 1.8rem; }
+            .activity-card { padding: 1.5rem; }
+            .key { width: 35px; height: 35px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Vidyarthi</h1>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h2>Interactive Dysgraphia Practice</h2>
+            <p>Welcome! These fun, animated exercises are designed to help you practice letter formation, keyboard skills, and sentence building in a stress-free way.</p>
+        </section>
+
+        <!-- Activity 1: Animated Letter Tracing -->
+        <article class="activity-card">
+            <h3>Animated Letter Tracing</h3>
+            <p class="instructions">Select a letter. Click "Animate Trace" to see how it's drawn. Then, use your mouse or finger to trace over the faded letter on the canvas.</p>
+            <canvas id="tracing-canvas" width="500" height="300"></canvas>
+            <div id="letter-controls" class="controls"></div>
+            <div class="controls">
+                <button id="animate-btn" class="action-btn">Animate Trace</button>
+                <button id="clear-btn" class="action-btn">Clear My Drawing</button>
+            </div>
+        </article>
+        
+        <!-- Activity 2: Keyboard Practice -->
+        <article class="activity-card">
+            <h3>Keyboard Practice</h3>
+            <p class="instructions">A letter will appear below. Find and press the matching key on your keyboard. The on-screen keyboard will highlight the correct key to help you.</p>
+            <div id="keyboard-practice-area">
+                <div id="letter-to-type">A</div>
+                <p id="feedback">&nbsp;</p>
+                <div id="virtual-keyboard" class="virtual-keyboard"></div>
+            </div>
+        </article>
+
+        <!-- Activity 3: Sentence Scramble -->
+        <article class="activity-card">
+            <h3>Sentence Scramble</h3>
+            <p class="instructions">Drag the words from the word bank into the blue box above to form a correct sentence. You can also drag words back to the bank or reorder them.</p>
+            <div id="sentence-scramble-area">
+                <div id="drop-zone" aria-label="Sentence construction area"></div>
+                <div id="word-bank" aria-label="Available words"></div>
+                <div class="controls" style="justify-content: center;">
+                    <button id="check-sentence-btn" class="action-btn">Check Answer</button>
+                    <button id="new-sentence-btn" class="action-btn">New Sentence</button>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- Activity 1: Animated Letter Tracing (No Changes) ---
+        const canvas = document.getElementById('tracing-canvas');
+        const ctx = canvas.getContext('2d');
+        const letterControls = document.getElementById('letter-controls');
+        const animateBtn = document.getElementById('animate-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        let isDrawing = false;
+        let currentLetter = 'A';
+        const letterPaths = { 'A': [{x: 150, y: 250}, {x: 250, y: 50}, {x: 350, y: 250}], 'B': [{x: 150, y: 50}, {x: 150, y: 250}, {x: 250, y: 200}, {x: 150, y: 150}, {x: 250, y: 100}, {x: 150, y: 50}], 'C': [{x: 350, y: 100}, {x: 200, y: 50}, {x: 150, y: 150}, {x: 200, y: 250}, {x: 350, y: 200}], };
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        function resizeCanvas() { const containerWidth = canvas.parentElement.clientWidth; canvas.width = containerWidth > 500 ? 500 : containerWidth; canvas.height = canvas.width * 0.6; drawGuideLetter(); }
+        function drawGuideLetter() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.font = `${canvas.height * 0.8}px Arial`; ctx.fillStyle = '#f0f0f0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(currentLetter, canvas.width / 2, canvas.height / 2); }
+        function animateTrace() { drawGuideLetter(); const path = letterPaths[currentLetter]; if (!path) return; let t = 0; const duration = 2000; const startTime = performance.now(); function animate(time) { const elapsed = time - startTime; t = elapsed / duration; if (t > 1) t = 1; ctx.clearRect(0, 0, canvas.width, canvas.height); drawGuideLetter(); for (let i = 0; i < path.length - 1; i++) { const p0 = path[i]; const p1 = path[i+1]; const segmentLength = Math.sqrt(Math.pow(p1.x - p0.x, 2) + Math.pow(p1.y - p0.y, 2)); const totalPathLength = Object.values(letterPaths[currentLetter]).length; const segmentT = Math.max(0, Math.min(1, (t * totalPathLength) - i)); const x = p0.x + (p1.x - p0.x) * segmentT; const y = p0.y + (p1.y - p0.y) * segmentT; ctx.beginPath(); ctx.arc(x, y, 10, 0, 2 * Math.PI); ctx.fillStyle = 'var(--accent-orange)'; ctx.fill(); } if (t < 1) requestAnimationFrame(animate); } requestAnimationFrame(animate); }
+        function getMousePos(evt) { const rect = canvas.getBoundingClientRect(); return { x: evt.clientX - rect.left, y: evt.clientY - rect.top }; }
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; const pos = getMousePos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); });
+        canvas.addEventListener('mouseup', () => { isDrawing = false; });
+        canvas.addEventListener('mousemove', (e) => { if (isDrawing) { const pos = getMousePos(e); ctx.lineTo(pos.x, pos.y); ctx.strokeStyle = '#333'; ctx.lineWidth = 5; ctx.stroke(); } });
+        alphabet.split('').forEach(letter => { const btn = document.createElement('button'); btn.className = 'letter-btn'; btn.textContent = letter; if (letter === 'A') btn.classList.add('active'); if(!letterPaths[letter]) btn.disabled = true; btn.onclick = () => { document.querySelector('.letter-btn.active').classList.remove('active'); btn.classList.add('active'); currentLetter = letter; drawGuideLetter(); }; letterControls.appendChild(btn); });
+        animateBtn.onclick = animateTrace;
+        clearBtn.onclick = drawGuideLetter;
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // --- Activity 2: Keyboard Practice (No Changes) ---
+        const letterToTypeEl = document.getElementById('letter-to-type');
+        const feedbackEl = document.getElementById('feedback');
+        const virtualKeyboardEl = document.getElementById('virtual-keyboard');
+        let targetLetter = '';
+        function newKeyboardLetter() { targetLetter = alphabet[Math.floor(Math.random() * alphabet.length)]; letterToTypeEl.textContent = targetLetter; letterToTypeEl.style.backgroundColor = '#e3f2fd'; feedbackEl.textContent = '\u00A0'; updateKeyboardHighlight(); }
+        function updateKeyboardHighlight() { document.querySelectorAll('.key').forEach(key => { key.classList.toggle('highlight', key.textContent === targetLetter); }); }
+        alphabet.split('').forEach(char => { const keyEl = document.createElement('div'); keyEl.className = 'key'; keyEl.textContent = char; virtualKeyboardEl.appendChild(keyEl); });
+        window.addEventListener('keydown', (e) => { if (e.key.length === 1 && alphabet.includes(e.key.toUpperCase())) { const pressedKey = e.key.toUpperCase(); if (pressedKey === targetLetter) { feedbackEl.textContent = 'Correct!'; feedbackEl.className = 'correct'; letterToTypeEl.style.backgroundColor = '#c8e6c9'; setTimeout(newKeyboardLetter, 800); } else { feedbackEl.textContent = 'Try Again!'; feedbackEl.className = 'incorrect'; letterToTypeEl.style.backgroundColor = '#ffcdd2'; } } });
+        newKeyboardLetter();
+
+        // --- Activity 3: Sentence Scramble (FIXED) ---
+        const scrambleArea = document.getElementById('sentence-scramble-area');
+        const dropZone = document.getElementById('drop-zone');
+        const wordBank = document.getElementById('word-bank');
+        const checkBtn = document.getElementById('check-sentence-btn');
+        const newSentenceBtn = document.getElementById('new-sentence-btn');
+        const sentences = [ "The quick brown fox jumps.", "I like to play outside.", "My dog has a red ball." ];
+        let currentSentence = '';
+
+        function loadSentence() {
+            dropZone.innerHTML = '';
+            wordBank.innerHTML = '';
+            dropZone.style.borderColor = 'var(--primary-blue)';
+            currentSentence = sentences[Math.floor(Math.random() * sentences.length)];
+            const words = currentSentence.replace('.', '').split(' ').sort(() => Math.random() - 0.5);
+            words.forEach(wordStr => {
+                const wordEl = document.createElement('div');
+                wordEl.className = 'word';
+                wordEl.textContent = wordStr;
+                wordEl.draggable = true;
+                wordBank.appendChild(wordEl);
+            });
+        }
+
+        // Use event delegation on the container for drag events
+        scrambleArea.addEventListener('dragstart', e => {
+            if (e.target.classList.contains('word')) {
+                e.target.classList.add('dragging');
+            }
+        });
+
+        scrambleArea.addEventListener('dragend', e => {
+            if (e.target.classList.contains('word')) {
+                e.target.classList.remove('dragging');
+            }
+        });
+
+        // Add drop functionality to both the word bank and the drop zone
+        [dropZone, wordBank].forEach(container => {
+            container.addEventListener('dragover', e => {
+                e.preventDefault(); // This is necessary to allow dropping
+            });
+
+            container.addEventListener('drop', e => {
+                e.preventDefault();
+                const dragged = document.querySelector('.dragging');
+                if (dragged) {
+                    container.appendChild(dragged);
+                }
+            });
+        });
+
+        checkBtn.onclick = () => {
+            const wordsInZone = Array.from(dropZone.children).map(w => w.textContent);
+            const constructedSentence = wordsInZone.join(' ') + '.';
+            if (constructedSentence === currentSentence) {
+                alert('Well done! That is the correct sentence.');
+                dropZone.style.borderColor = 'var(--accent-green)';
+            } else {
+                alert('Not quite right. Try rearranging the words.');
+                dropZone.style.borderColor = '#d32f2f';
+            }
+        };
+        
+        newSentenceBtn.onclick = loadSentence;
+
+        loadSentence(); // Initial load
+    });
+    </script>
+</body>
+</html>

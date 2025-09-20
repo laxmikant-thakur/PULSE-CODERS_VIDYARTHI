@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTM Portal | LearnAbility</title>
+<style>
+/* NAVBAR HEADER STYLES */
+header.contact-header {
+  background: var(--primary, #0288d1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 40px;
+  animation: fadeIn 1.2s ease;
+}
+.contact-header .header-left h1 {
+  font-size: 2rem;
+  margin: 0 0 5px 0;
+}
+.contact-header .header-left p {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+.contact-header nav {
+  display: flex;
+  gap: 15px;
+}
+.contact-header nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+.contact-header nav a:hover {
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  transform: scale(1.05);
+}
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+@media (max-width: 650px) {
+  header.contact-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .contact-header nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* EXISTING PTM PAGE STYLES */
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif;}
+body{background: linear-gradient(135deg,#f1f8e9,#e0f7fa);color:#333;}
+.container{max-width:700px;margin:50px auto;padding:0 20px;}
+.ptm-card{background:#ffffffcc;border-radius:15px;padding:25px;margin-bottom:40px;box-shadow:0 6px 20px rgba(0,0,0,0.1);transition:0.3s;}
+.ptm-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(0,0,0,0.15);}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-weight:bold;margin-bottom:8px;}
+.form-group input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #004d40;font-size:1rem;}
+button{background:#004d40;color:white;padding:12px 25px;border:none;border-radius:8px;font-size:1rem;cursor:pointer;transition:0.3s;}
+button:hover{background:#00796b;transform:scale(1.05);}
+.meeting-item{background:#e0f7fa;padding:15px 20px;border-radius:12px;margin-bottom:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.meeting-item a{color:#004d40;font-weight:bold;text-decoration:none;display:inline-block;margin-top:8px;transition:0.3s;}
+.meeting-item a:hover{color:#00796b;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR HEADER (same as home page) -->
+<header class="contact-header">
+  <div class="header-left">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpeg" height = "75px" width="75px" alt="Vidyarthi">
+    </a>
+    <h1>PTM Portal | LearnAbility</h1>
+    <p>Schedule and manage parent-teacher meetings</p>
+  </div>
+  <nav>
+    <a href="dashboard.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="results.html">Results</a>
+    <a href="PTM.html">PTM</a>
+    <a href="ref&research.html">Ref&Research</a>
+    <a href="#" id="logoutBtn" class="btn outline">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="ptm-card">
+    <h2>Schedule a PTM Meeting</h2>
+    <form id="ptmForm">
+      <div class="form-group">
+        <label for="teacherEmail">Teacher Email</label>
+        <input type="email" id="teacherEmail" placeholder="teacher@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="parentEmail">Parent Email</label>
+        <input type="email" id="parentEmail" placeholder="parent@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="meetingLink">Meeting Link (Google Meet / Zoom)</label>
+        <input type="text" id="meetingLink" placeholder="Enter meeting link" required>
+      </div>
+      <div class="form-group">
+        <label for="meetingDate">Date & Time</label>
+        <input type="datetime-local" id="meetingDate" required>
+      </div>
+      <button type="submit">Send Meeting Invite</button>
+    </form>
+  </div>
+
+  <div class="ptm-card">
+    <h2>Scheduled Meetings</h2>
+    <div id="meetingList"></div>
+  </div>
+</div>
+
+<script>
+const ptmForm = document.getElementById("ptmForm");
+const meetingList = document.getElementById("meetingList");
+
+ptmForm.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const teacherEmail = document.getElementById("teacherEmail").value;
+  const parentEmail = document.getElementById("parentEmail").value;
+  const meetingLink = document.getElementById("meetingLink").value;
+  const meetingDate = document.getElementById("meetingDate").value;
+
+  // Create a new mailto link
+  const subject = encodeURIComponent("PTM Meeting Scheduled");
+  const body = encodeURIComponent(
+`Hello Parent,
+
+You are invited to a PTM meeting with the teacher.
+
+Teacher: ${teacherEmail}
+Date & Time: ${new Date(meetingDate).toLocaleString()}
+Meeting Link: ${meetingLink}
+
+Please join using the link above.
+
+Thank you,
+${teacherEmail}`
+  );
+
+  // Open default email client
+  window.location.href = `mailto:${parentEmail}?subject=${subject}&body=${body}`;
+
+  // Add meeting to local list
+  const meetingItem = document.createElement("div");
+  meetingItem.className = "meeting-item";
+  meetingItem.innerHTML = `
+    <strong>Teacher:</strong> ${teacherEmail}<br>
+    <strong>Parent:</strong> ${parentEmail}<br>
+    <strong>Date & Time:</strong> ${new Date(meetingDate).toLocaleString()}<br>
+    <a href="${meetingLink}" target="_blank">Join Meeting</a>
+  `;
+  meetingList.appendChild(meetingItem);
+
+  ptmForm.reset();
+});
+</script>
+
+</body>
+</html>

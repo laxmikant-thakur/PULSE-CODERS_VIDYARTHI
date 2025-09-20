@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyscalculia Practice - Vidyarthi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0288d1;
+            --accent-orange: #fb8c00;
+            --accent-green: #43a047;
+            --accent-red: #d32f2f;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --background-light: #f5f5f5;
+            --card-background: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .site-header h1 { font-size: 2.5rem; font-weight: 700; }
+
+        main { padding: 2rem 1rem; max-width: 960px; margin: 0 auto; }
+        
+        .page-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-intro h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-intro p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .activity-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            margin-bottom: 2rem;
+        }
+        
+        .activity-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .activity-card .instructions { color: var(--text-light); margin-bottom: 1.5rem; }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            border: none;
+            background-color: var(--accent-orange);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .action-btn:hover { background-color: #f57c00; }
+        .feedback { font-weight: 500; height: 1.5rem; text-align: center; margin-top: 1rem;}
+        .feedback.correct { color: var(--accent-green); }
+        .feedback.incorrect { color: var(--accent-red); }
+        
+        /* Activity 1: Counting Practice */
+        #dots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 150px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid #eee;
+        }
+        .dot {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        #number-choices {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .number-btn {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+        
+        /* Activity 2: Number Comparison */
+        #comparison-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .number-box {
+            width: 150px;
+            height: 150px;
+            display: grid;
+            place-items: center;
+            font-size: 4rem;
+            font-weight: 700;
+            background-color: #e3f2fd;
+            border: 4px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .number-box:hover { transform: scale(1.05); }
+        .number-box.correct { border-color: var(--accent-green); }
+        .number-box.incorrect { border-color: var(--accent-red); }
+
+        /* Activity 3: Arithmetic Practice */
+        #arithmetic-container { text-align: center; }
+        #visual-aids {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .operand-group { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;}
+        .visual-item { font-size: 2.5rem; }
+        #equation { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        #answer-input {
+            width: 100px;
+            height: 60px;
+            font-size: 2rem;
+            text-align: center;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .site-header h1 { font-size: 2rem; }
+            .activity-card { padding: 1.5rem; }
+            .number-box { width: 120px; height: 120px; font-size: 3rem; }
+            .dot { width: 25px; height: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Vidyarthi</h1>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <h2>Interactive Dyscalculia Practice</h2>
+            <p>Let's practice with numbers! These visual and interactive games are here to help you build confidence with counting, comparing, and simple sums.</p>
+        </section>
+
+        <article class="activity-card">
+            <h3>Count the Dots</h3>
+            <p class="instructions">How many blue dots do you see? Click the correct number button below.</p>
+            <div id="dots-container"></div>
+            <div id="number-choices"></div>
+            <p id="counting-feedback" class="feedback">&nbsp;</p>
+        </article>
+        
+        <article class="activity-card">
+            <h3>Which Number is Bigger?</h3>
+            <p class="instructions">Click on the box that contains the larger number.</p>
+            <div id="comparison-container">
+                <div id="box1" class="number-box"></div>
+                <div id="box2" class="number-box"></div>
+            </div>
+            <p id="comparison-feedback" class="feedback">&nbsp;</p>
+        </article>
+
+        <article class="activity-card">
+            <h3>Solve the Sum</h3>
+            <p class="instructions">Use the pictures to help you solve the problem. Type your answer in the box and click "Check".</p>
+            <div id="arithmetic-container">
+                <div id="visual-aids"></div>
+                <div id="equation"></div>
+                <input type="number" id="answer-input" />
+                <button id="check-answer-btn" class="action-btn" style="margin-left: 0.5rem;">Check</button>
+                <p id="arithmetic-feedback" class="feedback">&nbsp;</p>
+            </div>
+        </article>
+
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Activity 1: Counting Practice ---
+        const dotsContainer = document.getElementById('dots-container');
+        const numberChoices = document.getElementById('number-choices');
+        const countingFeedback = document.getElementById('counting-feedback');
+        let correctDotCount = 0;
+
+        function generateCountingProblem() {
+            dotsContainer.innerHTML = '';
+            countingFeedback.textContent = '\u00A0';
+            correctDotCount = Math.floor(Math.random() * 10) + 1;
+            for (let i = 0; i < correctDotCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        for (let i = 1; i <= 10; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'action-btn number-btn';
+            btn.textContent = i;
+            btn.onclick = () => {
+                if (i === correctDotCount) {
+                    countingFeedback.textContent = "Correct! Well done!";
+                    countingFeedback.className = 'feedback correct';
+                    setTimeout(generateCountingProblem, 1500);
+                } else {
+                    countingFeedback.textContent = "Not quite, try again!";
+                    countingFeedback.className = 'feedback incorrect';
+                }
+            };
+            numberChoices.appendChild(btn);
+        }
+        generateCountingProblem();
+
+        // --- Activity 2: Number Comparison ---
+        const box1 = document.getElementById('box1');
+        const box2 = document.getElementById('box2');
+        const comparisonFeedback = document.getElementById('comparison-feedback');
+
+        function generateComparisonProblem() {
+            box1.classList.remove('correct', 'incorrect');
+            box2.classList.remove('correct', 'incorrect');
+            comparisonFeedback.textContent = '\u00A0';
+            let num1 = Math.floor(Math.random() * 100) + 1;
+            let num2 = Math.floor(Math.random() * 100) + 1;
+            while (num1 === num2) {
+                num2 = Math.floor(Math.random() * 100) + 1;
+            }
+            box1.textContent = num1;
+            box2.textContent = num2;
+        }
+
+        [box1, box2].forEach(box => {
+            box.addEventListener('click', () => {
+                const num1 = parseInt(box1.textContent);
+                const num2 = parseInt(box2.textContent);
+                const chosenNum = parseInt(box.textContent);
+                const correct = (chosenNum > num1 && chosenNum > num2) || (chosenNum > num1 && num1 < num2) || (chosenNum > num2 && num2 < num1);
+                
+                if ((chosenNum > num1 && chosenNum === num2) || (chosenNum > num2 && chosenNum === num1)) {
+                     box.classList.add('correct');
+                     comparisonFeedback.textContent = 'Correct!';
+                     comparisonFeedback.className = 'feedback correct';
+                     setTimeout(generateComparisonProblem, 1500);
+                } else {
+                     box.classList.add('incorrect');
+                     comparisonFeedback.textContent = 'Try the other one!';
+                     comparisonFeedback.className = 'feedback incorrect';
+                }
+            });
+        });
+        generateComparisonProblem();
+
+        // --- Activity 3: Arithmetic Practice ---
+        const visualAids = document.getElementById('visual-aids');
+        const equationEl = document.getElementById('equation');
+        const answerInput = document.getElementById('answer-input');
+        const checkAnswerBtn = document.getElementById('check-answer-btn');
+        const arithmeticFeedback = document.getElementById('arithmetic-feedback');
+        let correctAnswer = 0;
+
+        function generateArithmeticProblem() {
+            answerInput.value = '';
+            arithmeticFeedback.textContent = '\u00A0';
+            const operator = Math.random() < 0.5 ? '+' : '-';
+            let num1 = Math.floor(Math.random() * 9) + 1;
+            let num2 = Math.floor(Math.random() * 9) + 1;
+
+            if (operator === '-' && num1 < num2) {
+                [num1, num2] = [num2, num1]; // Swap to ensure positive result
+            }
+            
+            correctAnswer = (operator === '+') ? num1 + num2 : num1 - num2;
+            equationEl.textContent = `${num1} ${operator} ${num2} = ?`;
+            
+            // Generate visual aids
+            visualAids.innerHTML = '';
+            const group1 = document.createElement('div');
+            group1.className = 'operand-group';
+            for (let i = 0; i < num1; i++) group1.innerHTML += `<span class="visual-item">🍎</span>`;
+            
+            const operatorEl = document.createElement('span');
+            operatorEl.textContent = operator;
+
+            const group2 = document.createElement('div');
+            group2.className = 'operand-group';
+            for (let i = 0; i < num2; i++) group2.innerHTML += `<span class="visual-item">🍏</span>`;
+            
+            visualAids.append(group1, operatorEl, group2);
+        }
+
+        checkAnswerBtn.addEventListener('click', () => {
+            const userAnswer = parseInt(answerInput.value);
+            if (userAnswer === correctAnswer) {
+                arithmeticFeedback.textContent = "That's it! You got it right!";
+                arithmeticFeedback.className = 'feedback correct';
+                setTimeout(generateArithmeticProblem, 1500);
+            } else {
+                arithmeticFeedback.textContent = "Not quite, give it another try!";
+                arithmeticFeedback.className = 'feedback incorrect';
+            }
+        });
+        generateArithmeticProblem();
+    });
+    </script>
+</body>
+</html>

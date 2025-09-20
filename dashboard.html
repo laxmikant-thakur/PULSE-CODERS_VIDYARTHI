@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyarthi — Home</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* Blue header with navbar */
+  header.contact-header {
+    background: var(--primary, #0288d1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 40px;
+    animation: fadeIn 1.2s ease;
+  }
+  .contact-header .header-left h1 {
+    font-size: 2rem;
+    margin: 0 0 5px 0;
+  }
+  .contact-header .header-left p {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+  }
+  .contact-header nav {
+    display: flex;
+    gap: 15px;
+  }
+  .contact-header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .contact-header nav a:hover {
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    transform: scale(1.05);
+  }
+  @keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+  }
+  @media (max-width: 650px) {
+    header.contact-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .contact-header nav {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Hero section styling */
+  main.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px auto;
+    max-width: 900px;
+    padding: 0 20px;
+  }
+  .hero-left h1 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+  .hero-left p.subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+  .btn.large.bounce {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--accent, #fb8c00);
+    color: white;
+    border-radius: var(--radius, 12px);
+    text-decoration: none;
+    font-size: 1.1rem;
+    animation: bounce 2s infinite;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn.large.bounce:hover {
+    background: var(--secondary, #43a047);
+    transform: translateY(-2px);
+  }
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+  }
+
+  /* Hero right image & animation */
+  .hero-right {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-right .circle-anim, .hero-right .circle-anim.delay {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    width: 120px;
+    height: 120px;
+    animation: pulse 2s infinite;
+  }
+  .hero-right .circle-anim.delay {
+    animation-delay: 1s;
+  }
+  .hero-right img {
+    position: relative;
+    z-index: 1;
+    border-radius: 12px;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+  }
+  @keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0.6; }
+  }
+
+  /* Alternate image & quote sections */
+  .alt-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    gap: 20px;
+  }
+  .alt-section img {
+    width: 45%;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .alt-section .quote {
+    width: 50%;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #333;
+  }
+  .alt-section:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  @media (max-width: 768px) {
+    .alt-section {
+      flex-direction: column !important;
+      text-align: center;
+    }
+    .alt-section img, .alt-section .quote {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER: Blue header like contact page -->
+<header class="contact-header">
+  <div class="header-left">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpeg" height = "75px" width="75px" alt="Vidyarthi">
+    </a>
+    <h1>Welcome to Vidyarthi</h1>
+    <p>Your interactive learning dashboard</p>
+  </div>
+  <nav>
+    <a href="dashboard.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="results.html">Results</a>
+    <a href="PTM.html">PTM</a>
+    <a href = "ref&research.html">Ref&Research</a>
+    <a href="#" id="logoutBtn" class="btn outline">Logout</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<main class="container hero fade-in">
+  <div class="hero-left">
+    <h1 id="welcomeText">Welcome back!</h1>
+    <p class="subtitle">Simple, accessible learning platform demo for students. Track your progress, access courses, quizzes, and more.</p>
+    <a href="test.html" class="btn large bounce">Take Test</a>
+  </div>
+  <div class="hero-right">
+    <div class="circle-anim"></div>
+    <div class="circle-anim delay"></div>
+    <img src="images/child.jpeg" alt="Student Learning">
+  </div>
+</main>
+
+<!-- Alternate Image & Quote Sections -->
+<section class="alt-section">
+  <img src="images/nelson_mandela.jpg" alt="Learning Image 1">
+  <div class="quote">"Education is the most powerful weapon which you can use to change the world." – Nelson Mandela</div>
+</section>
+
+<section class="alt-section">
+  <img src="images/abdul_kalam.jpeg" height="350px" width="100px" alt="Learning Image 2">
+  <div class="quote">"Excellence happens not by accident. It is a process. - A.P.J Abdul Kalam</div>
+</section>
+
+<section class="alt-section">
+  <img src="images/swamiji.jpeg" alt="Learning Image 3">
+  <div class="quote">"Arise, awake, and stop not till the goal is reached. - Swami Vivekananda</div>
+</section>
+
+<section>
+<script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js" defer></script>
+<script src="https://files.bpcontent.cloud/2025/09/13/20/20250913201659-37ZQYCK1.js" defer></script>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <small>© 2025 Vidyarthi • Team PULSE-CODERS</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

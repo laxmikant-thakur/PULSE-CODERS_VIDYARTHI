@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vidyarthi — About</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* Blue header with navbar (from home/contact page) */
+  header.contact-header {
+    background: var(--primary, #0288d1);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 40px;
+    animation: fadeIn 1.2s ease;
+  }
+
+  .contact-header .header-left h1 {
+    font-size: 2rem;
+    margin: 0 0 5px 0;
+  }
+  .contact-header .header-left p {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .contact-header nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  .contact-header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .contact-header nav a:hover {
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+  @media (max-width: 650px) {
+    header.contact-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .contact-header nav {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Extra About Page Styling */
+  section.card {
+    margin-top: 32px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+  }
+  section.card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  section.card h2 {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+  }
+  .highlight {
+    background: #d1fae5;
+    padding: 15px;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .team-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .team-member {
+    background: var(--card);
+    border-radius: var(--radius);
+    width: 180px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .team-member:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  .team-member img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+  }
+  .linkedin {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 0.9rem;
+    transition: transform 0.3s;
+  }
+  .linkedin img {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+  }
+  .linkedin:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER: Blue header copied from home page -->
+<header class="contact-header">
+  <div class="header-left">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpeg" height = "75px" width="75px" alt="Vidyarthi">
+    </a>
+    <h1>About Vidyarthi</h1>
+    <p>Learn more about our mission, team, and achievements.</p>
+  </div>
+  <nav>
+    <a href="dashboard.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="results.html">Results</a>
+    <a href="PTM.html">PTM</a>
+    <a href="ref&research.html">Ref&Research</a>
+    <a href="#" id="logoutBtn" class="btn outline">Logout</a>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- About Sections -->
+  <section class="card">
+    <h2>Who We Are</h2>
+    <p>
+      Vidyarthi is a platform focused on accessible and gamified education for students. We aim to create 
+      interactive tools to enhance learning experiences and support students in tracking their progress.
+    </p>
+    <div class="highlight">
+      💡 Our team includes educators, developers, and volunteers passionate about inclusive learning.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Our Mission</h2>
+    <p>
+      Our mission is to make learning <strong>engaging, interactive, and effective</strong> for all students. 
+      Through adaptive dashboards, quizzes, and progress tracking, we ensure that every learner has the tools 
+      they need to succeed.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Our Achievements</h2>
+    <p>
+      ✅ Developed a student dashboard demo with client-side authentication.<br>
+      ✅ Created interactive courses and quizzes for gamified learning.<br>
+      ✅ Built tools to help students track progress and achievements efficiently.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Connect With Us</h2>
+    <p>Meet our team and connect with them on LinkedIn:</p>
+    <div class="team-container">
+      <div class="team-member">
+        <img src="images/chandrakanta.jpeg" alt="Member 1">
+        <a href="https://www.linkedin.com/in/chandrakanta-rana-15a06832a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin">
+          <img src="images/linkedin-icon.jpg" alt="LinkedIn"> Chandrakanta Rana
+        </a>
+      </div>
+      <div class="team-member">
+        <img src="images/ipsita.jpeg" alt="Member 2">
+        <a href="https://www.linkedin.com/in/ipsita-mahato-1b4984328?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="linkedin">
+          <img src="images/linkedin-icon.jpg" alt="LinkedIn"> Ipsita Mahato
+        </a>
+      </div>
+      <div class="team-member">
+        <img src="images/laxmikant.jpeg" alt="Member 3">
+        <a href="https://www.linkedin.com/in/laxmikant-thakur-693a28321/" target="_blank" class="linkedin">
+          <img src="images/linkedin-icon.jpg" alt="LinkedIn"> Laxmikant Thakur
+        </a>
+      </div> 
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <small>© 2025 Vidyarthi • Team PULSE-CODERS</small>
+</footer>
+
+<script>
+  // Scroll reveal animation for about page sections
+  const sections = document.querySelectorAll("section.card");
+  const revealOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach(sec => {
+      const boxTop = sec.getBoundingClientRect().top;
+      if (boxTop < triggerBottom) {
+        sec.classList.add("show");
+      }
+    });
+  };
+  window.addEventListener("scroll", revealOnScroll);
+  window.addEventListener("load", revealOnScroll);
+</script>
+</body>
+</html>

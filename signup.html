@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vidyarthi — Create Account</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><a>
+      <img src="images/logo.jpeg" alt="Vidyarthi">
+    </a></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="login.html" class="btn">Login</a>
+      <a href="signup.html" class="btn outline">Create Account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card form-card">
+      <h2>Create Account</h2>
+      <form id="signupForm" onsubmit="return handleSignup(event)">
+        <label>Full name
+          <input required type="text" id="signupName" placeholder="Your name" />
+        </label>
+
+        <label>Email
+          <input required type="email" id="signupEmail" placeholder="you@example.com" />
+        </label>
+
+        <label>Password
+          <input required minlength="6" type="password" id="signupPassword" placeholder="At least 6 characters" />
+        </label>
+
+        <label>Security question (for password recovery)
+          <select id="securityQuestion">
+            <option value="pet">What is your pet's name?</option>
+            <option value="city">In which city were you born?</option>
+            <option value="school">Name of your first school?</option>
+          </select>
+        </label>
+
+        <label>Answer
+          <input required type="text" id="securityAnswer" placeholder="Answer for recovery" />
+        </label>
+
+        <div class="form-row">
+          <button class="btn">Create Account</button>
+          <a href="login.html" class="link">Already have an account?</a>
+        </div>
+      </form>
+    </div>
+    <label>Select Avatar</label>
+<div class="avatar-options">
+  <label>
+    <input type="radio" name="signupAvatar" value="avatar1.png" required>
+    <img src="avatars/avatar1.png" class="avatar-pic">
+  </label>
+  <label>
+    <input type="radio" name="signupAvatar" value="avatar2.png">
+    <img src="avatars/avatar2.png" class="avatar-pic">
+  </label>
+  <label>
+    <input type="radio" name="signupAvatar" value="avatar3.png">
+    <img src="avatars/avatar3.png" class="avatar-pic">
+  </label>
+</div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
