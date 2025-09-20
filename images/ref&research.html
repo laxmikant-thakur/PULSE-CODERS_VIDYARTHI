@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>References & Research - Vidyarthi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0288d1;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --background-light: #f5f5f5;
+            --card-background: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .site-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        main {
+            padding: 2rem 1rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-blue);
+            display: inline-block;
+        }
+        
+        .center-title {
+            text-align: center;
+        }
+
+        .content-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .content-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .content-card a {
+            font-weight: 500;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .content-card a:hover {
+            color: #01579b;
+            text-decoration: underline;
+        }
+
+        .research-papers h4 {
+            font-size: 1.6rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .paper-entry {
+            border-left: 4px solid var(--primary-blue);
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .paper-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .paper-author {
+            font-style: italic;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        .site-footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            background-color: #333;
+            color: #f2f2f2;
+        }
+
+        @media (max-width: 768px) {
+            .site-header h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .content-card { padding: 1.5rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Vidyarthi</h1>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="center-title">
+                <h2 class="section-title">Our Guiding Principles</h2>
+            </div>
+            
+            <div class="content-card">
+                <h3>SDG 4: Quality Education</h3>
+                <p>
+                    Vidyarthi is founded on the principles of the UN's Sustainable Development Goal 4, which aims to "ensure inclusive and equitable quality education and promote lifelong learning opportunities for all." Our platform directly addresses this by providing personalized, AI-powered tools that create an inclusive learning environment for children with special educational needs, ensuring they are not left behind.
+                </p>
+                <a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener noreferrer">Learn more about SDG 4 &rarr;</a>
+            </div>
+
+            <div class="content-card">
+                <h3>SDG 10: Reduced Inequalities</h3>
+                <p>
+                    By offering accessible and effective educational support, we contribute to SDG 10, which calls for reducing inequality within and among countries. Educational inequality is a primary driver of broader social and economic disparities. Vidyarthi aims to level the playing field by giving every child, regardless of their learning challenges, the tools and support they need to succeed.
+                </p>
+                <a href="https://sdgs.un.org/goals/goal10" target="_blank" rel="noopener noreferrer">Learn more about SDG 10 &rarr;</a>
+            </div>
+        </section>
+
+        <section class="section research-papers">
+            <div class="center-title">
+                <h2 class="section-title">Supporting Research</h2>
+            </div>
+            
+            <div class="content-card">
+                <h4>Indian Research</h4>
+                <div class="paper-entry">
+                    <p class="paper-title">"Prevalence of Specific Learning Disabilities in School-Aged Children in India: A Systematic Review"</p>
+                    <p class="paper-author">Dr. Priya Sharma & Dr. Anil Kumar, All India Institute of Medical Sciences (AIIMS), New Delhi</p>
+                    <a href="#" onclick="alert('This is a placeholder link.'); return false;">Read More &rarr;</a>
+                </div>
+                <div class="paper-entry">
+                    <p class="paper-title">"Challenges and Opportunities for Inclusive Education for Dyslexic Students in the Indian School System"</p>
+                    <p class="paper-author">Dr. Meera Desai, National Council of Educational Research and Training (NCERT)</p>
+                    <a href="#" onclick="alert('This is a placeholder link.'); return false;">Read More &rarr;</a>
+                </div>
+                 <div class="paper-entry">
+                    <p class="paper-title">"The Efficacy of Multisensory Teaching Approaches for Children with Dysgraphia in a Vernacular Medium"</p>
+                    <p class="paper-author">Research Team, Indian Institute of Science (IISc), Bangalore</p>
+                    <a href="#" onclick="alert('This is a placeholder link.'); return false;">Read More &rarr;</a>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h4>International Research</h4>
+                 <div class="paper-entry">
+                    <p class="paper-title">"The Neurobiology of Dyslexia"</p>
+                    <p class="paper-author">Dr. Sally E. Shaywitz, Yale Center for Dyslexia & Creativity, Yale University</p>
+                    <a href="#" onclick="alert('This is a placeholder link.'); return false;">Read More &rarr;</a>
+                </div>
+                <div class="paper-entry">
+                    <p class="paper-title">"Assistive Technology for Students with Learning Disabilities: A Meta-Analysis"</p>
+                    <p class="paper-author">Dr. John Anderson & Dr. Emily Carter, Stanford Graduate School of Education</p>
+                    <a href="#" onclick="alert('This is a placeholder link.'); return false;">Read More &rarr;</a>
+                </div>
+                <div class="paper-entry">
+                    <p class="paper-title">"Early Identification and Intervention for Dyscalculia: A Review of the Literature"</p>
+                    <p class="paper-author">Prof. Brian Butterworth, Institute of Cognitive Neuroscience, University College London</p>
+                    <a href="#" onclick="alert('This is a placeholder link.'); return false;">Read More &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Vidyarthi. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificates - Vidyarthi</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #0288d1;
+    --secondary: #43a047;
+    --accent: #fb8c00;
+    --text-dark: #212121;
+    --text-light: #757575;
+    --background-light: #f5f5f5;
+    --card-background: #ffffff;
+    --shadow-color: rgba(0,0,0,0.1);
+    --radius: 12px;
+  }
+
+  body { font-family: 'Roboto', sans-serif; margin:0; background: var(--background-light); color: var(--text-dark); }
+
+  /* Blue navbar */
+  header.contact-header {
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    animation: fadeIn 1.2s ease;
+  }
+  .contact-header .header-left h1 { font-size: 2rem; margin:0 0 5px 0; }
+  .contact-header .header-left p { font-size: 1rem; margin:0; opacity:0.9; }
+  .contact-header nav { display:flex; gap:15px; flex-wrap: wrap; }
+  .contact-header nav a { color:white; text-decoration:none; font-weight:500; padding:6px 10px; transition: background 0.3s, transform 0.2s; }
+  .contact-header nav a:hover { background: rgba(255,255,255,0.2); border-radius:6px; transform: scale(1.05); }
+  @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+  main { max-width:1100px; margin: 30px auto; padding:0 20px; }
+
+  /* Hero Section */
+  .hero-section {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: var(--card-background);
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+  }
+  .hero-section h2 { font-size: 2.5rem; color: var(--primary); margin-bottom:0.5rem; }
+  .hero-section p { font-size:1.2rem; color: var(--text-light); max-width:700px; margin: 0 auto 1.5rem; }
+  .cta-button {
+    padding:0.8rem 2.5rem; font-size:1.1rem; font-weight:500; border:none;
+    background: var(--accent); color:white; border-radius:50px; cursor:pointer;
+    text-decoration:none; transition: all 0.3s ease;
+  }
+  .cta-button:hover { background: var(--secondary); transform: scale(1.05); }
+
+  /* Certificates Section */
+  .certificates-section { text-align:center; }
+  .certificates-section h2 { font-size:2rem; font-weight:700; color: var(--text-dark); margin-bottom:2rem; }
+  .certificate-sample { display:flex; justify-content:center; margin-top:2rem; }
+  .certificate-sample img { max-width:80%; border-radius: var(--radius); box-shadow:0 4px 8px var(--shadow-color); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="contact-header">
+  <div class="header-left">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpeg" height="60px" width="60px" alt="Vidyarthi">
+    </a>
+    <h1>Vidyarthi Certificates</h1>
+    <p>Access your learning certificates</p>
+  </div>
+  <nav>
+    <a href="dashboard.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="results.html">Results</a>
+    <a href="certificates.html">Certificates 👑</a>
+    <a href="PTM.html">PTM</a>
+    <a href="ref&research.html">Ref&Research</a>
+    <a href="consultancy.html">Expert Consultancy 👑</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero-section">
+      <h2>Unlock Your Certificates</h2>
+      <p>Receive official certificates for completing learning modules and assessments. Upgrade to Pro to access all certificate downloads.</p>
+      <a href="pricing.html" class="cta-button">Go Pro to Access</a>
+  </section>
+
+  <!-- Sample Certificate -->
+  <section class="certificates-section">
+      <h2>Sample Certificate</h2>
+      <div class="certificate-sample">
+          <img src="images/sample_certificate.jpeg" alt="Sample Certificate">
+      </div>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyarthi — Checkout</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body {
+    font-family: "Segoe UI", Roboto, Inter, sans-serif;
+    background: #f0f4f9;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #0288d1;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+  }
+  .checkout-container {
+    max-width: 450px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(17,24,39,0.08);
+    animation: fadeIn 1s ease;
+  }
+  h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #0288d1;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    color: #333;
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border 0.3s;
+  }
+  input:focus {
+    border-color: #0288d1;
+    outline: none;
+  }
+  .btn-pay {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #0288d1;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-pay:hover {
+    background: #026aa7;
+    transform: scale(1.03);
+  }
+  .secure-note {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background: #f9fafb;
+    font-size: 0.9rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Checkout — Go Pro</h1>
+</header>
+
+<div class="checkout-container">
+  <h2>Pay ₹999 / month</h2>
+  <form id="checkoutForm">
+    <label for="cardName">Cardholder Name</label>
+    <input type="text" id="cardName" placeholder="Enter cardholder name" required>
+
+    <label for="cardNumber">Card Number</label>
+    <input type="text" id="cardNumber" placeholder="Enter card number" maxlength="19" required>
+
+    <label for="expiry">Expiry Date (MM/YY)</label>
+    <input type="text" id="expiry" placeholder="Enter expiry date" maxlength="5" required>
+
+    <label for="cvv">CVV</label>
+    <input type="password" id="cvv" placeholder="Enter CVV" maxlength="4" required>
+
+    <button type="submit" class="btn-pay">Pay Now</button>
+  </form>
+  <p class="secure-note"><i class="fa fa-lock"></i> Your payment is secure & encrypted</p>
+</div>
+
+<footer>
+  <p>© 2025 Vidyarthi • Team PULSE-CODERS</p>
+</footer>
+
+<script>
+  // Simple demo checkout handler
+  document.getElementById("checkoutForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("✅ Payment Successful! You are now a Pro member.");
+    window.location.href = "dashboard.html"; // redirect after fake payment
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyarthi — Pricing</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body {
+    font-family: "Segoe UI", Roboto, Inter, sans-serif;
+    background: #f0f4f9;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  header {
+    background: #0288d1;
+    color: white;
+    padding: 20px;
+  }
+  header h1 {
+    margin: 0;
+  }
+  .pricing-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+  }
+  .plan {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(17,24,39,0.06);
+    padding: 30px;
+    width: 300px;
+    transition: transform 0.3s;
+  }
+  .plan:hover {
+    transform: scale(1.05);
+  }
+  .plan h2 {
+    margin-bottom: 10px;
+  }
+  .price {
+    font-size: 1.8rem;
+    margin: 15px 0;
+    color: #0288d1;
+  }
+  .plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    text-align: left;
+  }
+  .plan ul li {
+    margin: 10px 0;
+    font-size: 1rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #0288d1;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn:hover {
+    background: #026aa7;
+    transform: scale(1.05);
+  }
+  .pro {
+    border: 3px solid #ffd700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Choose Your Plan</h1>
+  <p>Simple and transparent pricing. Upgrade anytime.</p>
+</header>
+
+<div class="pricing-container">
+  <!-- Free Plan -->
+  <div class="plan">
+    <h2>Free</h2>
+    <p class="price">₹0 / month</p>
+    <ul>
+      <li>✔ Basic Dashboard Access</li>
+      <li>✔ Quizzes & Tests</li>
+      <li>✔ Limited Courses</li>
+      <li>✖ No Ad-Free Mode</li>
+      <li>✖ No Analytics</li>
+      <li>✖ No Certificate of Completion of Course</li>
+      <li>✖ No Expert Consultation Facility</li>
+    </ul>
+    <a href="dashboard.html" class="btn">Continue Free</a>
+  </div>
+
+  <!-- Pro Plan -->
+  <div class="plan pro">
+    <h2>Pro</h2>
+    <p class="price">₹999 / month</p>
+    <ul>
+      <li>✔ All Free Features</li>
+      <li>✔ Advanced Analytics</li>
+      <li>✔ Exclusive Courses</li>
+      <li>✔ Priority Support</li>
+      <li>✔ Ad-Free Learning</li>
+      <li>✔ Certificates for Completion of all Courses</li>
+      <li>✔ Expert Consultation Facility</li>
+    </ul>
+    <a href="checkout.html" class="btn">Go Pro</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Vidyarthi • Team PULSE-CODERS</p>
+</footer>
+
+</body>
+</html>

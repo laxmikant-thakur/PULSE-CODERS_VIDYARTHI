@@ -163,15 +163,57 @@
       width: 100%;
     }
   }
+
+  /* Go Pro Section */
+  .go-pro {
+    background: linear-gradient(135deg, #0288d1, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 40px;
+    border-radius: 14px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 1.2s ease;
+  }
+  .go-pro-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  .go-pro-content h2 span {
+    color: #ffd700; /* gold for premium */
+  }
+  .go-pro-content p {
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 0 auto 25px auto;
+    opacity: 0.95;
+  }
+  .btn-pro {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ffd700;
+    color: #111;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-pro:hover {
+    background: #facc15;
+    transform: scale(1.05);
+  }
 </style>
 </head>
 <body>
 
-<!-- HEADER: Blue header like contact page -->
+<!-- HEADER -->
 <header class="contact-header">
   <div class="header-left">
     <a class="brand" href="index.html">
-      <img src="images/logo.jpeg" height = "75px" width="75px" alt="Vidyarthi">
+      <img src="images/logo.jpeg" height="75px" width="75px" alt="Vidyarthi">
     </a>
     <h1>Welcome to Vidyarthi</h1>
     <p>Your interactive learning dashboard</p>
@@ -181,8 +223,10 @@
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="results.html">Results</a>
+    <a href="certificates.html">Certificates 👑</a>
     <a href="PTM.html">PTM</a>
-    <a href = "ref&research.html">Ref&Research</a>
+    <a href="ref&research.html">Ref&Research</a>
+    <a href="consultancy.html">Expert Consultancy 👑</a>
     <a href="#" id="logoutBtn" class="btn outline">Logout</a>
   </nav>
 </header>
@@ -217,6 +261,16 @@
   <div class="quote">"Arise, awake, and stop not till the goal is reached. - Swami Vivekananda</div>
 </section>
 
+<!-- GO PRO -->
+<section class="go-pro">
+  <div class="go-pro-content">
+    <h2>Upgrade to <span>Pro</span></h2>
+    <p>Unlock premium features like advanced analytics, exclusive courses, priority support, and ad-free learning. Take your journey to the next level!</p>
+    <a href="pricing.html" class="btn-pro">Go Pro</a>
+  </div>
+</section>
+
+<!-- Botpress -->
 <section>
 <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js" defer></script>
 <script src="https://files.bpcontent.cloud/2025/09/13/20/20250913201659-37ZQYCK1.js" defer></script>
